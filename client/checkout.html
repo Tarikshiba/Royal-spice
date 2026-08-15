@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Spice — Commande</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <a href="index.html" class="topbar-brand">Royal Spice</a>
+    </header>
+
+    <div class="checkout-container">
+        <!-- Progress dots -->
+        <div class="checkout-steps">
+            <div class="checkout-step active">1</div>
+            <div class="checkout-step">2</div>
+            <div class="checkout-step">3</div>
+        </div>
+
+        <!-- Step 1: Cart -->
+        <section class="checkout-section active" id="step1">
+            <h2>Votre panier</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total-row">
+                <span>Total</span>
+                <span id="cartTotal">0 XAF</span>
+            </div>
+            <div class="step-actions">
+                <a href="index.html" class="btn-secondary">← Menu</a>
+                <button class="btn-primary" onclick="Client.goToStep(2)">Continuer</button>
+            </div>
+        </section>
+
+        <!-- Step 2: Coordinates -->
+        <section class="checkout-section" id="step2">
+            <h2>Vos coordonnées</h2>
+            <div class="mode-toggle">
+                <button class="active" onclick="Client.setOrderMode('livraison')">🛵 Livraison</button>
+                <button onclick="Client.setOrderMode('surplace')">🍽️ Sur place</button>
+            </div>
+            <div class="form-group">
+                <label>Prénom *</label>
+                <input type="text" id="inputPrenom" placeholder="Votre prénom">
+            </div>
+            <div class="form-group">
+                <label>Téléphone *</label>
+                <input type="tel" id="inputTel" placeholder="06 XXX XX XX">
+            </div>
+            <div class="form-group" id="adresseGroup">
+                <label>Adresse de livraison *</label>
+                <input type="text" id="inputAdresse" placeholder="Quartier, rue, repère...">
+            </div>
+            <div class="form-group" id="tableGroup" style="display:none;">
+                <label>Numéro de table (optionnel)</label>
+                <input type="text" id="inputTable" placeholder="Ex: 5">
+            </div>
+            <div class="step-actions">
+                <button class="btn-secondary" onclick="Client.goToStep(1)">← Retour</button>
+                <button class="btn-primary" onclick="Client.goToStep(3)">Continuer</button>
+            </div>
+        </section>
+
+        <!-- Step 3: Payment -->
+        <section class="checkout-section" id="step3">
+            <h2>Paiement</h2>
+            <div class="payment-options">
+                <div class="payment-card" onclick="Client.selectPayment('momo')">
+                    <span class="payment-card-icon">📱</span>
+                    <div class="payment-card-info">
+                        <h4>Mobile Money</h4>
+                        <p>MTN Money ou Airtel Money</p>
+                    </div>
+                </div>
+                <div class="payment-card" onclick="Client.selectPayment('comptoir')">
+                    <span class="payment-card-icon">💵</span>
+                    <div class="payment-card-info">
+                        <h4>Payer au comptoir</h4>
+                        <p>Espèces à la réception</p>
+                    </div>
+                </div>
+            </div>
+            <div class="operator-select" id="operatorSelect">
+                <p>Choisir l'opérateur :</p>
+                <div class="operator-btns">
+                    <button class="operator-btn" onclick="Client.selectOperator('MTN Money')">MTN Money</button>
+                    <button class="operator-btn" onclick="Client.selectOperator('Airtel Money')">Airtel Money</button>
+                </div>
+            </div>
+            <div class="step-actions">
+                <button class="btn-secondary" onclick="Client.goToStep(2)">← Retour</button>
+                <button class="btn-primary" onclick="Client.showConfirmModal()">Finaliser</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-content">
+            <h3 class="modal-title">Confirmer la commande ?</h3>
+            <p>Total : <strong id="confirmTotal">0 XAF</strong></p>
+            <div class="modal-actions">
+                <button class="modal-close" onclick="Client.closeConfirmModal()">Annuler</button>
+                <button class="btn-primary" onclick="Client.confirmOrder()">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/core.js"></script>
+    <script src="../js/client.js"></script>
+    <script>Client.initCheckout();</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Spice — Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Topbar -->
+    <header class="topbar">
+        <a href="../index.html" class="topbar-brand">Royal Spice</a>
+        <button class="topbar-cart" id="topbarCart">
+            🛒 <span class="cart-badge" id="cartBadge" style="display:none;"></span>
+        </button>
+    </header>
+
+    <!-- Category Tabs -->
+    <nav class="category-tabs" id="tabsContainer"></nav>
+
+    <!-- Menu Grid -->
+    <section class="menu-section">
+        <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <!-- Cart Footer -->
+    <div class="cart-footer" id="cartFooter">
+        <div class="cart-footer-info">
+            <span class="cart-footer-count" id="footerCartCount">0 article(s)</span>
+            <span class="cart-footer-total" id="footerCartTotal">0 XAF</span>
+        </div>
+        <button class="btn-primary" id="footerCartBtn" disabled>Finaliser</button>
+    </div>
+
+    <!-- Combo Modal -->
+    <div class="modal-overlay" id="comboModal">
+        <div class="modal-content">
+            <div id="comboStep1">
+                <h3 class="modal-title" id="comboTitle">Article</h3>
+                <div class="modal-choice">
+                    <button class="modal-choice-btn" id="btnSeul">
+                        Seul — <span id="comboPrixSeul">0 XAF</span>
+                    </button>
+                    <button class="modal-choice-btn highlighted" id="btnCombo">
+                        Formule Combo<span class="combo-price" id="comboPrixFormule">0 XAF</span>
+                    </button>
+                </div>
+                <div class="modal-actions">
+                    <button class="modal-close" id="btnCancel1">Annuler</button>
+                </div>
+            </div>
+            <div id="comboStep2" style="display:none;">
+                <h3 class="modal-title">Personnalisez votre formule</h3>
+                <div class="combo-options visible">
+                    <div>
+                        <label>Accompagnement</label>
+                        <div id="comboAccomp" class="modal-options-grid"></div>
+                    </div>
+                    <div>
+                        <label>Boisson</label>
+                        <div id="comboBoisson" class="modal-options-grid"></div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="modal-close" id="btnCancel2">Annuler</button>
+                    <button class="btn-primary" id="btnConfirmCombo">Ajouter au panier</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/core.js"></script>
+    <script src="../js/client.js"></script>
+    <script>
+        Client.initMenu();
+        document.getElementById('topbarCart').addEventListener('click', function() {
+            RoyalSpice.jouerSon('click');
+            RoyalSpice.transitionVers('checkout.html');
+        });
+        document.getElementById('footerCartBtn').addEventListener('click', function() {
+            RoyalSpice.jouerSon('click');
+            RoyalSpice.transitionVers('checkout.html');
+        });
+        document.getElementById('btnSeul').addEventListener('click', function() { Client.chooseSeul(); });
+        document.getElementById('btnCombo').addEventListener('click', function() { Client.chooseCombo(); });
+        document.getElementById('btnConfirmCombo').addEventListener('click', function() { Client.confirmCombo(); });
+        document.getElementById('btnCancel1').addEventListener('click', function() { Client.closeComboModal(); });
+        document.getElementById('btnCancel2').addEventListener('click', function() { Client.closeComboModal(); });
+        document.getElementById('comboModal').addEventListener('click', function(e) {
+            if (e.target === this) Client.closeComboModal();
+        });
+    </script>
+</body>
+</html>

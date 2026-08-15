@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Spice — Suivi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <header class="topbar"><a href="index.html" class="topbar-brand">Royal Spice</a></header>
+    <div class="tracking-container" id="tracking-section">
+        <div class="tracking-header"><h1 class="tracking-id" id="tracking-id">RS-0000</h1><p class="tracking-status-text" id="tracking-status-text">Chargement...</p></div>
+        <div class="tracking-timeline">
+            <div class="timeline-step"><div class="timeline-dot"></div><div class="timeline-step-title">Commande reçue</div></div>
+            <div class="timeline-step"><div class="timeline-dot"></div><div class="timeline-step-title">En cuisine</div></div>
+            <div class="timeline-step"><div class="timeline-dot"></div><div class="timeline-step-title">Prête</div></div>
+            <div class="timeline-step"><div class="timeline-dot"></div><div class="timeline-step-title">En livraison</div></div>
+        </div>
+        <div class="tracking-qr" id="tracking-qr" style="display:none;"><div id="qr-code"></div><p>Présentez ce QR code pour le paiement</p></div>
+        <div style="text-align:center;"><button class="btn-primary" id="btn-receipt" style="display:none;">📄 Télécharger le reçu</button></div>
+    </div>
+    <div class="bon-appetit" id="bon-appetit"><div class="bon-appetit-icon">🍛</div><h2>Bon appétit !</h2><p id="bon-appetit-summary"></p><a href="index.html" class="btn-primary">Retour au menu</a></div>
+    <div class="no-order" id="no-order" style="display:none;"><div class="empty-state-icon">🔍</div><h3>Aucune commande en cours</h3><a href="index.html" class="btn-primary">Commander</a></div>
+    <script src="../js/core.js"></script>
+    <script src="../js/client.js"></script>
+    <script>Client.initTracking();</script>
+</body>
+</html>
